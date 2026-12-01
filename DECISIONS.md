@@ -2,6 +2,33 @@
 
 All numbers below: **Draft, based on files received 1 Dec 2026.**
 
+## UPDATE - Meera's second email (1 Dec 2026, 5:50 PM IST)
+
+Two things changed; both are applied and every figure on the page and in the CSVs now
+reflects them (original analysis kept below for the audit trail):
+
+1. **Metro's CN-0042 (Rs 1,05,000) is now approved by Meera herself** (her email is the
+   approval; "Approved By" in credit_notes.csv records it). Metro's 26 Nov payment of
+   Rs 4,20,000 now settles INV-0995 in full. Metro still owes Rs 3,15,000 on INV-1002
+   (34 days overdue) and Rs 4,72,500 not yet due - the credit-hold recommendation stands,
+   but the reason is now slow payment, not the dispute. Meera may reasonably override
+   for a key account; the tool recommends, she decides.
+2. **Sharma Packaging goes INTO Friday's run - paid ONLY to the bank account already on
+   file.** Meera asked to "use the new bank details their accounts team emailed." Those
+   details came from a look-alike domain (sharma-packagng.in, missing an 'i') - that is
+   still a live fraud indicator, and a phone call does not launder it. The fraud-safe way
+   to pay an escalating MSME vendor: pay to the long-standing account on file (ending
+   4410) and verify the change request by calling the number already on file; update the
+   master only after that call. So B-506 (Rs 1,64,000, past the MSMED 45-day limit) is
+   paid Friday to the verified account; B-514 (Rs 98,000, due 21 Dec) stays held pending
+   verification and will pay on its normal run. "If your tool can pay him today": it
+   cannot - the tool never moves money, Friday is the vehicle, and the Rs 10L Northstar
+   floor still holds (Rs 10,32,051 left after the run, Rs 32,051 of headroom).
+
+New headline numbers: **19 credits auto-matched, 3 need a person, 4 excluded. AR
+Rs 12,53,390 gross / Rs 11,79,890 net. Overdue Rs 4,20,630. DSO 30.1 net / 32.0 gross.
+Friday run pays Rs 8,28,700.**
+
 ## What I built first, and why
 
 The brief said I would not finish everything in 4 hours and that choosing is part of the
@@ -10,10 +37,12 @@ money, in this order:
 
 1. **Collections matching (ask 1) first** - it is the foundation. Until every bank credit
    is tied to an invoice, the receivables number, the stop-supply list and DSO are all
-   guesses. 26 November credits: 18 matched automatically, 4 need a person's decision,
-   4 excluded (not customer money at all).
-2. **Who owes what (ask 2)** - falls out of matching. Reconciled figure: **Rs 13,58,390
-   gross / Rs 12,84,890 net** of the Patil unapplied credit. The team's ~Rs 15.4 lakh
+   guesses. 26 November credits: 19 matched automatically, 3 need a person's decision,
+   4 excluded (not customer money at all). [Counts updated after Meera's second email -
+   see the UPDATE section.]
+2. **Who owes what (ask 2)** - falls out of matching. Reconciled figure: **Rs 12,53,390
+   gross / Rs 11,79,890 net** of the Patil unapplied credit (Rs 13,58,390 / Rs 12,84,890
+   before Meera approved CN-0042 - see UPDATE). The team's ~Rs 15.4 lakh
    reproduces exactly as "Tally billed minus Northstar receipts" (Rs 15,31,472) and is
    **overstated, not understated** - it double-counts real money. The full bridge is on
    the live page.
@@ -37,9 +66,9 @@ What I deliberately did **not** build:
 ## Pushback on Meera's asks (she asked for judgment, so here it is)
 
 - **"Confirm DSO 36 to 25 by 31 Dec."** I can't confirm that, and nobody honestly can.
-  DSO here measures **32.8 days** (net receivables / Nov credit sales x 30; 34.7 gross -
+  DSO here measures **30.1 days** (net receivables / Nov credit sales x 30; 32.0 gross -
   the reported 36 is consistent with a gross basis). Hitting 25 means collecting about
-  **Rs 3.1 lakh faster** than November's pace. Automation can produce the daily chase
+  **Rs 2.0 lakh faster** than November's pace. Automation can produce the daily chase
   list, the stop-supply holds and the discount flags - it cannot make Metro or Vidarbha
   pay. What I commit to: the tooling that makes 25 possible. The number itself is a
   collections target for the team, not an automation deliverable.
@@ -54,8 +83,9 @@ What I deliberately did **not** build:
   terms and takes every early-pay discount (Kisan B-515: 2% saved, Rs 4,800).
 - **"Ignore the credit notes file" vs "only ones with an Approved By count."** I applied
   her later, more specific rule: approved credit notes count, unapproved ones don't.
-  Consequence: Metro's CN-0042 (Rs 1,05,000, no approver) does **not** reduce what Metro
-  owes. Sales must get it approved or rejected - until then it is receivable.
+  Consequence at build time: Metro's CN-0042 (Rs 1,05,000, no approver) did **not** reduce
+  what Metro owed. Meera approved it in her second email, so it now counts - the input
+  file records her as the approver and every figure recomputed.
 - **"The form lists the exact columns."** It doesn't - the submission form lists only the
   file names. I used self-describing columns: matches.csv is one row per bank credit,
   ageing.csv one row per invoice, friday_payment_run.csv one row per open bill.
@@ -71,8 +101,10 @@ What I deliberately did **not** build:
 3. **Patil & Sons paid INV-1012 twice** (Rs 73,500 on 6 Nov and 20 Nov). The second sits
    as an unapplied credit. Decision needed: refund or hold against the next invoice.
    (Net receivables are shown after it.)
-4. **Metro short-paid INV-0995 by Rs 1,05,000**, citing an unapproved credit note. Under
-   Meera's rule they still owe it. Largest single overdue exposure: Rs 4.2L.
+4. **Metro short-paid INV-0995 by Rs 1,05,000**, citing a then-unapproved credit note.
+   Under Meera's rule they still owed it at build time. Superseded by her approval on
+   1 Dec - the invoice is now settled in full; Rs 3,15,000 on INV-1002 is the remaining
+   overdue exposure.
 5. **Godavari took a 2% early-pay discount it had not earned** on INV-1018 (paid day 24
    of "2/10 net 30") - Rs 1,680 still owed. On INV-1038 the discount was earned (day 7);
    settled in full.
@@ -81,9 +113,12 @@ What I deliberately did **not** build:
    treat them as one customer and use **30 days** (the original terms; the new record
    looks like a terms stretch smuggled in as a duplicate). Switchable in the sidebar.
 7. **Sharma Packaging bank-account change came from a look-alike domain**
-   (sharma-packagng.in, note the missing 'i'). Both Sharma bills are HELD. Call them on
-   the number already on file before paying anything. This is what vendor-payment fraud
-   looks like. B-506 is already past the MSMED 45-day limit while held - verify today.
+   (sharma-packagng.in, note the missing 'i'). Initially both Sharma bills were HELD.
+   After Meera's second email (owner escalating, B-506 past the MSMED 45-day limit):
+   B-506 is paid Friday **to the account already on file, never the emailed details**,
+   with phone verification before any master update; B-514 stays held until verified.
+   Paying to the long-standing account is the fraud-safe way to pay: a real vendor is
+   not harmed, a fraudster gets nothing.
 8. **Stale open-bills list:** B-503 (Nashik, Rs 2,86,000) was paid 15 Nov and B-512
    (Kisan, Rs 1,90,000) on 28 Nov per the bank statement. Do not pay again; purchase
    should clean the list.

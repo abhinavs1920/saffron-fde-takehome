@@ -151,9 +151,9 @@ with tab2:
     st.subheader("DSO")
     st.write(f"Simple 30-day DSO on these numbers: **{data['dso_net']:.1f} days** (net receivables / November credit sales of {FMT(data['nov_sales'])} x 30). "
              f"On gross receivables it is {data['dso_gross']:.1f}. The reported 36 days is consistent with a gross, countback-style calc. "
-             "Cutting to 25 days by 31 Dec means bringing net receivables down to about Rs 9.8 lakh on the November run-rate, i.e. collecting roughly Rs 3.1 lakh faster than November's pace - see DECISIONS.md for why that is a collections target, not an automation promise.")
+             "Cutting to 25 days by 31 Dec means bringing net receivables down to about Rs 9.8 lakh on the November run-rate, i.e. collecting roughly Rs 2.0 lakh faster than November's pace - see DECISIONS.md for why that is a collections target, not an automation promise.")
 
-    with st.expander("Reconciliation: why the team says ~Rs 15.4 lakh and the reconciled figure is Rs 13.6 lakh"):
+    with st.expander("Reconciliation: why the team says ~Rs 15.4 lakh and the reconciled figure is Rs 12.5 lakh"):
         st.write("Meera asked: the team says about Rs 15.4 lakh, she thinks it is more. **It is actually less.** "
                  "The team number is reproducible as Tally-billed minus Northstar receipts, and it double-counts real money:")
         bt = pd.DataFrame([{"Step": a, "Change (Rs)": b, "Running (Rs)": c} for a, b, c in data["bridge"]])
@@ -168,7 +168,7 @@ with tab3:
         columns={"customer": "Customer", "open": "Open (Rs)", "overdue": "Overdue (Rs)", "max_days": "Worst days overdue",
                  "score": "Risk score", "call": "Recommendation", "reasons": "Why"}),
         use_container_width=True, hide_index=True)
-    st.write("**Short version:** credit-hold Metro FreshMart (Rs 4.2L overdue, disputing a Rs 1.05L credit note with no approver) "
+    st.write("**Short version:** credit-hold Metro FreshMart (Rs 3.15L overdue, 34 days on the oldest bill; their Rs 1.05L credit note CN-0042 was approved by Meera on 1 Dec, so the dispute is closed and what remains is slow payment) "
              "and Vidarbha Trading (cheque bounced in Nov, 36 days overdue on the oldest bill). Chase Godavari (took an unearned early-pay discount) "
              "and verify Wardha Kirana (not in the customer master, malformed GSTIN) before the next dispatch. Everyone else is current.")
 
@@ -185,7 +185,7 @@ with tab4:
     fr = pd.DataFrame(data["friday"])
     st.dataframe(fr, use_container_width=True, hide_index=True)
     st.download_button("Download friday_payment_run.csv", fr.to_csv(index=False), "friday_payment_run.csv", "text/csv")
-    st.write("**Held back, deliberately:** Sharma Packaging bills (bank account changed via a look-alike email domain - call them on the number already on file first), "
+    st.write("**Held back, deliberately:** Sharma Packaging's second bill (bank-change email came from a look-alike domain - their overdue MSME bill B-506 IS being paid, but only to the bank account already on file, never the emailed new details; the change is verified by phone first), "
              "the duplicate Deccan Logistics bill, Bharat Cartons (no approver), and two bills the open-bills list still shows but the bank already paid.")
     st.write("**Not done, deliberately:** stretching vendors beyond agreed terms. MSME vendors cannot legally be stretched past 45 days, and stretching the rest breaks 'never pay late'. See DECISIONS.md.")
 

@@ -1,6 +1,6 @@
 customer,customer_code,invoice_no,invoice_date,source,invoice_total,credit_note_approved,receipts_applied,discount_or_tds_adjusted,open_balance,credit_days,due_date,days_overdue,bucket,receipts,notes
 Vidarbha Trading Co,C09,INV-0988,2026-07-20,Tally,39900.0,0.0,39900.0,0.0,0.0,30,2026-08-19,0,Settled,"NSB-019 28-Nov 39,900",
-Metro FreshMart Retail Pvt Ltd,C03,INV-0995,2026-08-12,Tally,525000.0,0.0,420000.0,0.0,105000.0,60,2026-10-11,50,31-60 days overdue,"NSB-017 26-Nov 420,000","CN-0042 (105,000, Short supply per GRN 4471) has no approver, so it does not reduce the balance (Meera's rule). Sales to get it approved or rejected."
+Metro FreshMart Retail Pvt Ltd,C03,INV-0995,2026-08-12,Tally,525000.0,105000.0,420000.0,0.0,0.0,60,2026-10-11,0,Settled,"NSB-017 26-Nov 420,000","CN-0042 credit note 105,000 (approved by Meera Iyer (email, 1 Dec 2026))"
 Metro FreshMart Retail Pvt Ltd,C03,INV-1002,2026-08-28,Tally,315000.0,0.0,0.0,0.0,315000.0,60,2026-10-27,34,31-60 days overdue,,
 Shree Balaji Traders,C01,INV-1004,2026-09-03,Tally,89250.0,0.0,89250.0,0.0,0.0,30,2026-10-03,0,Settled,"NSB-001 02-Nov 89,250","Two master records share GSTIN 27AAJFS2231K1Z3 (C01 Shree Balaji Traders 30d, C13 Sri Balaji Traders Pvt Ltd 45d). Treated as one customer, 30 credit days used (config shree_balaji_credit_days)."
 Konkan Distributors,C02,INV-1007,2026-09-10,Tally,67200.0,0.0,67200.0,0.0,0.0,30,2026-10-10,0,Settled,"NSB-008 12-Nov 67,200",

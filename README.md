@@ -11,10 +11,10 @@ pinned: false
 One link that shows Meera (CFO):
 
 1. **Every November bank credit** across both accounts (Northstar + Coastal): what
-   matched an invoice, what needs a person, and why - 26 credits, 18 matched
-   automatically, 4 needing a decision, 4 excluded (interest, GST refund, bounced
+   matched an invoice, what needs a person, and why - 26 credits, 19 matched
+   automatically, 3 needing a decision, 4 excluded (interest, GST refund, bounced
    cheque, internal transfer).
-2. **Who owes what as of 30 Nov** - Rs 13,58,390 gross / Rs 12,84,890 net, with the
+2. **Who owes what as of 30 Nov** - Rs 12,53,390 gross / Rs 11,79,890 net, with the
    full bridge from the team's ~Rs 15.4 lakh, the ageing, DSO, and a scored
    stop-supply list.
 3. **The recommended Friday payment run** - who gets paid, who is held and why
@@ -48,7 +48,9 @@ AI_USE.md               How AI was used
 
 ## Notes
 
-- All figures are **Draft, based on files received 1 Dec 2026**.
+- All figures are **Draft, based on files received 1 Dec 2026**, including Meera's
+  second email of 1 Dec (Metro CN-0042 approved; Sharma Packaging paid to the verified
+  account only - see DECISIONS.md, UPDATE section).
 - `inputs/coastal_statement.csv` is a faithful transcription of the Coastal PDF
   (`inputs/coastal_bank_collections_nov2026.pdf`); the closing balances tie out.
 - The bank API has no spec yet. The file-drop boundary in `inputs/` is the same seam

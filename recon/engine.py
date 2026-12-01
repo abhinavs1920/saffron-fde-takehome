@@ -313,6 +313,8 @@ def run_matching(inp, cfg):
                     rec(t, "MATCHED", f"Invoice reference and payer match. Paid {t['credit']:,.0f} against {amt + gap:,.0f}: {why}. Closed.", "high", [r], {r: t["credit"]}, inv["cust_name"])
                 else:
                     extra = "; payer name differs from master but GSTIN/duplicate record merged" if norm_name(inv["party"]) not in norm_name(t["desc"]) and not cust_codes else ""
+                    if inv["cn"] > 0:
+                        extra += f". Balance was already reduced by approved credit note(s) totalling {inv['cn']:,.0f} ({'; '.join(inv['adj_why'])}), so this payment settles the invoice in full"
                     rec(t, "MATCHED", f"Invoice reference, payer and amount agree{extra}.", "high", [r], {r: t["credit"]}, inv["cust_name"])
                 handled = True
                 break
@@ -603,10 +605,13 @@ def friday_run(inp, cfg, res):
             action, pay = "HOLD_NOT_APPROVED", 0.0
             why.append("No approver on the bill. Meera said pay approved bills only.")
         elif v["Bank Details Changed On"].strip():
-            action, pay = "HOLD_VERIFY_BANK", 0.0
-            why.append(f"Bank account changed on {v['Bank Details Changed On']} by an email from a look-alike domain ({v['Change Requested Via']}). Call the vendor on the number already on file before paying. Possible payment fraud.")
+            fraud_note = (f"Bank account change requested on {v['Bank Details Changed On']} by an email from a look-alike domain ({v['Change Requested Via']}). Possible payment fraud:")
             if msme and run_date > bd + timedelta(days=45):
-                why.append("Urgent: the MSMED 45-day statutory limit has passed while this bill is on hold. Verify by phone today; every extra day adds s.16 interest and s.43B(h) disallowance risk.")
+                action, pay = "PAY_VERIFIED_AC", amt
+                why.append(fraud_note + " do NOT use the emailed new bank details. But this MSME bill has passed the MSMED 45-day statutory limit and the owner has escalated (Meera's email, 1 Dec). Pay ONLY to the bank account already on file (the one predating the change request). Someone calls the vendor on the number already on file to verify the change; the master is updated only after that call.")
+            else:
+                action, pay = "HOLD_VERIFY_BANK", 0.0
+                why.append(fraud_note + " call the vendor on the number already on file to verify, then pay on the run before the due date.")
         seen_inv.setdefault(key, b["Bill No"])
         gr = b["GRN Note"].strip()
         m = re.search(r"(\d+) of (\d+)", gr)
@@ -623,7 +628,7 @@ def friday_run(inp, cfg, res):
                 pay = money(pay - disc)
                 why.append(f"Early-pay discount {mm.group(1)}% taken: pay on day {(run_date - bd).days} of {mm.group(2)}. Saves {disc:,.0f}.")
         # due logic: pay only if due on/before the next run (or discount/MSME)
-        if action in ("PAY", "PAY_PART"):
+        if action in ("PAY", "PAY_PART", "PAY_VERIFIED_AC"):
             next_run = run_date + timedelta(days=7)
             if due > next_run and "discount" not in " ".join(why):
                 action = "DEFER"
@@ -643,7 +648,7 @@ def friday_run(inp, cfg, res):
         rows.append(row)
     # cash fit
     order = {"PAY": 1, "PAY_PART": 1}
-    payable = [r for r in rows if r["action"] in ("PAY", "PAY_PART")]
+    payable = [r for r in rows if r["action"] in ("PAY", "PAY_PART", "PAY_VERIFIED_AC")]
     # priority: MSME first, then already overdue, then early-pay discounts, then oldest
     def prio(r):
         return (0 if r["msme"] == "Yes" else 1, 0 if r["days_to_due"] < 0 else 1, r["due_date"])
@@ -659,7 +664,7 @@ def friday_run(inp, cfg, res):
             r["reason"] += " Not enough cash above the Northstar floor."
     for r in rows:
         r.setdefault("cash_ok", "n/a")
-    rec_total = money(sum(r["recommended_payment"] for r in rows if r["action"] in ("PAY", "PAY_PART")))
+    rec_total = money(sum(r["recommended_payment"] for r in rows if r["action"] in ("PAY", "PAY_PART", "PAY_VERIFIED_AC")))
     summary = dict(northstar_balance=ns_bal, coastal_balance=co_bal, floor=floor, headroom_above_floor=money(avail), recommended_total=rec_total,
                    northstar_after_run=money(ns_bal - rec_total), headroom_after_run=money(avail - rec_total))
     return rows, summary
